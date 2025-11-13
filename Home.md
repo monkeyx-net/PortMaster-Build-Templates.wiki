@@ -4,7 +4,7 @@ Welcome to the PortMaster-Build-Templates wiki!
 
 This wiki is dedicated to explain how to build x86_64 and aarch64 games/ports for [PortMaster](https://portmaster.games/) using GitHub Actions.
 
-  # Why
+    # Why
 
 Ports are built using Github Actions to produce binaries for aarch64/arm64 and x86_64.Using Github actions allows leveraging Github runners to compile and produce the ports. The github actions are being used to creat the binaries and meta data for PortMaster.
 
