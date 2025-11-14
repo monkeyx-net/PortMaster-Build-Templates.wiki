@@ -20,7 +20,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
 
 # How does it work
    
-   ## Steps required
+   ## First Step
    
    * Create a clone/fork of the repo.
    * Download the latest meta folder from the [PortMaster Template Repo.](https://github.com/monkeyx-net/PortMaster-Build-Templates)
@@ -74,6 +74,9 @@ Example port file
     "min_glibc": ""
     }
 }
+
+## Second Step
+
 ```
    * Download latest GitHub action file.
 ```
