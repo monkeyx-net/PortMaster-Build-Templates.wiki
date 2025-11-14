@@ -11,7 +11,8 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
    ## Advantages
 
    * Use alomost any PC/device with git/browser installed for doing ports
-   * No need for a VM
+   * No need for a VM. 
+   * All operating systen and library files etc are pulled via GitHub Actions
    * Does not clutter up your system with build files, libraries etc
    * Building aarch64 and x86_64 binaries in parallel 
    * Unified build script for x86_64 and aarch64
@@ -22,10 +23,67 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
 
 # How does it work
    
-   Steps required
+   ## Steps required
    
    * Create a clone/fork of the repo.
    * Copy/Download the latest folder from repo xxx
    * Edit the ports json file. or create your own here.
-     * Update the fields Shamanu as an example
-   * Check build/config
+     * Update the fields Shamonu as an example
+   * Check build/config for the port and any needed libs
+
+   ##
+   
+   
+   
+   
+   ## Amend the ports json file.
+   
+   In this example a port called Shamogu.
+   ### Needed Items to change to ensure the port builds
+    * "name" : zip file. This is what GitHub action will used to package the final zip file.
+    * "items" : [
+         "bash file to start the port.",
+         "port folder that will hold binaries and game data"
+    ]
+    * "title": "Game name"
+
+   ### Items needed before PR submitted. Can also use this [Portmaster tool](https://portmaster.games/port-json.html) to create a ports.json file.
+
+    
+   ```yml
+   {
+    "version": 4,
+    "name": "shamogu.zip",
+    "items": [
+        "Shamogu.sh",
+        "shamogu"
+    ],
+  "items_opt": [],
+   "attr": {
+    "title": "Shamogu",
+    "porter": [
+      "monkeyx-net"
+    ],
+    "desc": "Shamogu is a coffee-break roguelike game with a focus on tactical movement and careful timing of totemic spirit invocation and comestible consumption. Visibility and noise stealth mechanics also play an important role.",
+    "desc_md": null,
+    "inst": "ready to run",
+    "inst_md": null,
+    "genres": [
+      "other"
+    ],
+    "image": null,
+    "rtr": true,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "full",
+    "reqs": [],
+    "arch": [
+      "aarch64",
+      "x86_64"
+    ],
+    "min_glibc": ""
+    }
+}
+```
+   
