@@ -72,9 +72,9 @@ Example port file
     "min_glibc": ""
     }
 }
-
-   * Download latest GitHuub action file.
 ```
-      curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
+   * Download latest GitHub action file.
+```
+curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
 ```
    
