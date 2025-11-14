@@ -18,7 +18,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
    * Unified build script for x86_64 and aarch64
    * Build fully logged and documented
    * Access to port json
-   * Automates parts of the PortMaster build by referencing the ports.json file.
+   * Automates parts of the PortMaster build by referencing the port.json file.
 
 
 # How does it work
@@ -31,23 +31,28 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
      * Update the fields Shamonu as an example
    * Check build/config for the port and any needed libs
 
-   ##
-   
-   
-   
+   ## Download latest folder which is holding folder for port info
+   ```
+   curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/latest 
+   ```
+   ## Download workflow file
+   ```
+   curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
+   ```
    
    ## Amend the ports json file.
    
    In this example a port called Shamogu.
    ### Needed Items to change to ensure the port builds
-    * "name" : zip file. This is what GitHub action will used to package the final zip file.
-    * "items" : [
+   
+   * "name" : zip file. This is what GitHub action will used to package the final zip file.
+   * "items" : [
          "bash file to start the port.",
          "port folder that will hold binaries and game data"
     ]
-    * "title": "Game name"
+   * "title": "Game name"
 
-   ### Items needed before PR submitted. Can also use this [Portmaster tool](https://portmaster.games/port-json.html) to create a ports.json file.
+   ### Items needed before PR submitted. Can also use this [Portmaster tool](https://portmaster.games/port-json.html) to create a port.json file.
 
     
    ```yml
