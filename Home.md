@@ -36,8 +36,8 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
          "port folder that will hold binaries and game data"
     ]
      * "title": "Game name"
-     * "    
-   ```yml
+Example port file
+     ```yml
    {
     "version": 4,
     "name": "shamogu.zip",
@@ -72,8 +72,9 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
     "min_glibc": ""
     }
 }
-```
+
    * Download latest GitHuub action file.
-curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
+```
+      curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
 ```
    
