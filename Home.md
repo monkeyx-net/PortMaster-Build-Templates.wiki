@@ -8,8 +8,6 @@ This wiki is dedicated to explain how to build x86_64 and aarch64 games/ports fo
 
 Ports are built using Github Actions to produce binaries for aarch64/arm64 and x86_64.Using Github actions allows leveraging Github runners to compile and produce the ports on both architectures and builds them in parallel. 
 
-   ## Advantages
-
    * Use alomost any PC/device with git/browser installed for doing ports
    * No need for a VM. 
    * All operating systen and library files etc are pulled via GitHub Actions
@@ -20,31 +18,17 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
    * Access to port json
    * Automates parts of the PortMaster build by referencing the port.json file.
 
-
 # How does it work
    
    ## Steps required
    
    * Create a clone/fork of the repo.
-   * Copy/Download the latest folder from repo xxx
-   * Edit the ports json file. or create your own here.
-     * Update the fields Shamonu as an example
-   * Check build/config for the port and any needed libs
-
-   ## Download latest folder which is holding folder for port info
+   * Download the latest meta folder from the [PortMaster Template Repo.](https://github.com/monkeyx-net/PortMaster-Build-Templates)
    ```
    curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/latest 
    ```
-   ## Download workflow file
-   ```
-   curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
-   ```
    
-   ## Amend the ports json file.
-   
-   In this example a port called Shamogu.
-   ### Needed Items to change to ensure the port builds
-   
+   * After completing this step check the folder latest in the repo.
    * "name" : zip file. This is what GitHub action will used to package the final zip file.
    * "items" : [
          "bash file to start the port.",
@@ -90,5 +74,22 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
     "min_glibc": ""
     }
 }
+
+   
+   
+   * Edit the port.json file. or create your own here.
+     * Update the fields Shamonu as an example
+   * Check build/config for the port and any needed libs
+
+   ## Download latest folder which is a holding folder for port info
+   ```
+   curl -L https://codeload.github.com/monkeyx-net/PortMaster-Build-Templates/tar.gz/main | tar -xz --strip=1 PortMaster-Build-Templates-main/.github
+   ```
+   
+   ## Amend the port.json file.
+   
+   In this example a port called Shamogu.
+   ### Needed Items to change to ensure the port builds
+   
 ```
    
