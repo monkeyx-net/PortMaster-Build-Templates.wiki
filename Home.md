@@ -36,8 +36,10 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
          "port folder that will hold binaries and game data"
     ]
      * "title": "Game name"
+
 Example port file
-     ```yml
+
+```yml
    {
     "version": 4,
     "name": "shamogu.zip",
