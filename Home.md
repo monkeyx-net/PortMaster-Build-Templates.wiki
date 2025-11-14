@@ -29,16 +29,14 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
    ```
    
    * After completing this step check the folder latest in the repo.
-   * "name" : zip file. This is what GitHub action will used to package the final zip file.
-   * "items" : [
+   * Items needed before PR submitted. Can also use this [Portmaster tool](https://portmaster.games/port-json.html) to create a port.json file.
+     * "name" : zip file. This is what GitHub action will used to package the final zip file.
+     * "items" : [
          "bash file to start the port.",
          "port folder that will hold binaries and game data"
     ]
-   * "title": "Game name"
-
-   ### Items needed before PR submitted. Can also use this [Portmaster tool](https://portmaster.games/port-json.html) to create a port.json file.
-
-    
+     * "title": "Game name"
+     * "    
    ```yml
    {
     "version": 4,
