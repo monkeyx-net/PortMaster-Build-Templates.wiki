@@ -10,16 +10,22 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
 
    ## Advantages
 
-   * Use and PC with git/browser installed for doing ports
+   * Use alomost any PC/device with git/browser installed for doing ports
    * No need for a VM
    * Does not clutter up your system with build files, libraries etc
    * Building aarch64 and x86_64 binaries in parallel 
    * Unified build script for x86_64 and aarch64
-   * Build fully logged
+   * Build fully logged and documented
    * Access to port json
    * Automates parts of the PortMaster build by referencing the ports.json file.
 
 
-One advantage of this approach is that ports can be produced on a much wider variety of machines without having to leverage virtual machines or docker images to create binaries of aarch64 on an x86_64 device or vice versa on aarch64 device.
-
-All builds are fully logged which actually helps troubleshooting the build process.
+# How does it work
+   
+   Steps required
+   
+   * Create a clone/fork of the repo.
+   * Copy/Download the latest folder from repo xxx
+   * Edit the ports json file. or create your own here.
+     * Update the fields Shamanu as an example
+   * Check build/config
