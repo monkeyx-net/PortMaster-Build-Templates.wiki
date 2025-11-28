@@ -1,5 +1,5 @@
 # Page 2?
-```
+```mermaid
 ---
 config:
   theme: redux
