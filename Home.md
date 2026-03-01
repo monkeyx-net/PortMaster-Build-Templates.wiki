@@ -4,7 +4,7 @@ Welcome to the PortMaster-Build-Templates wiki!
 
 This wiki is dedicated to explain how to build x86_64 and aarch64 games/ports for [PortMaster](https://portmaster.games/) using GitHub Actions.
 
-   ## Why
+## Why
 
 Ports are built using Github Actions to produce binaries for aarch64/arm64 and x86_64.Using Github actions allows leveraging Github runners to compile and produce the ports on both architectures and builds them in parallel. 
 
@@ -20,7 +20,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
 
 # How does it work
    
-   ## Recipe File
+## Recipe File
    
   * Create a recipe file by running recipes/new_recipe.sh from the recipes folder. This will find an existing port or create a new template. 
   * Example json recipe shown below:-
@@ -48,7 +48,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
   * The recipes are checked daily and downloaded to the github repo. See [this action.](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml)
       - This job check released version of commits and downloads latest source and PortMaster files if there is a newer version of source code. 
         
-  ## Build File
+## Build File
  
  * The example below shows a basic build that also copies lib files and assets
   
@@ -100,7 +100,7 @@ pwd
 ls -lha
 ```
 
-  ## Build Process
+## Build Process
   
   
   * To build a port run the following Acttion [https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/build_recipe.yml](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/build_recipe.yml)
@@ -109,3 +109,4 @@ ls -lha
   `recipes/ports/shamogu/recipe.json`
   * It will then build the latest version of the port and create a PM artifact zip file for testing. 
   * Any errors can be viewed via the action.
+
