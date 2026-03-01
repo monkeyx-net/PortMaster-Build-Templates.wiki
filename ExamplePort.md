@@ -47,7 +47,7 @@ port_checksum and port_version will be created by [this task.](https://github.co
 }
 ```
 ## Buid File Creation
-and creates the following build file. AS this is a simple build. The port_build make command is all that is needed to build the port.
+and creates the following build file. As this is a simple build. The port_build make command is all that is needed to build the port.
 ```bash
 #!/bin/bash
 
