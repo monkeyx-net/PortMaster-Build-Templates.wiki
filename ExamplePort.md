@@ -68,7 +68,7 @@ strip "dist/${PORT_EXE}.${ARCH}" || true
 tar -czf "/workspace/${PORT_FOLDER}-linux-${ARCH}.tar.gz" -C dist .
 ```
 
-Once the [Check Recipe Update](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) has run as this was anew recipe it will have download the source and port file to new_ports/manicminer
+Once the [Check Recipe Update](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) has run as this is a new recipe it will have downloaded the source and port file to new_ports/manicminer
 
 ## Build the port
 
