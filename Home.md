@@ -75,9 +75,9 @@ FILES=(
 
 
 if [[ ${ARCH} == "aarch64" ]]; then
-  SOURCE_DIR="/usr/lib/aarch64-linux-gnu/"
+    SOURCE_DIR="/usr/lib/aarch64-linux-gnu/"
 elif [[ ${ARCH} == "x86_64" ]]; then
-  SOURCE_DIR="/usr/lib/x86_64-linux-gnu/"
+    SOURCE_DIR="/usr/lib/x86_64-linux-gnu/"
 fi
 
 cd "new_ports/${PORT_FOLDER}/source"
@@ -90,7 +90,7 @@ strip "dist/${PORT_EXE}.${ARCH}" || true
 cp -r data/ dist/
 
 for file in "${FILES[@]}"; do
-  cp "${SOURCE_DIR}/${file}" "${DEST_DIR}/" 2>/dev/null || echo "Warning: ${file} not
+    cp "${SOURCE_DIR}/${file}" "${DEST_DIR}/" 2>/dev/null || echo "Warning: ${file} not
 found"
 done
 tar -czf "/workspace/${PORT_FOLDER}-linux-${ARCH}.tar.gz" -C dist .
