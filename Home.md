@@ -25,7 +25,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
   * Create a recipe file by running recipes/new_recipe.sh from the recipes folder. This will find an existing port or create a new template. 
   * Example json recipe shown below:-
 
-        ```
+```json
         {
         "recipe_version": 1,
         "name": "folder.zip",
@@ -39,7 +39,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
           "port_version": ""
         }
       }
-        ```
+```
       - port_url is the path to repo.
       - port.exe name of compiled binary to run
       - port_build command to make can be used with && ie confifure && make
@@ -52,7 +52,7 @@ Ports are built using Github Actions to produce binaries for aarch64/arm64 and x
  
  * The example below shows a basic build that also copies lib files and assets
   
-  ```bash
+```bash
 #!/bin/bash
 
 set -e
@@ -98,7 +98,7 @@ done
 tar -czf "/workspace/${PORT_FOLDER}-linux-${ARCH}.tar.gz" -C dist .
 pwd
 ls -lha
- ```
+```
 
   ## Build Process
   
