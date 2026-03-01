@@ -1,8 +1,8 @@
 # Working Example
 
-## Recipe File
+## Recipe File Creation
 
-Manic Miner is an existing port bit does not have a recipe file. 
+Manic Miner is an existing port but does not have a recipe file. So if we create a recipe it will become part of the auto update process if a new release is detected.
 ```bash
 cd recipes
 ./new_recipe.sh
@@ -28,6 +28,7 @@ Enter URL for code: fawtytoo/ManicMiner
 Now processing: Manic Miner
 ```
 
+## Recipe File
 This creates recipes/ports/manicminer/recipe.json
 port_checksum and port_version will be created by [this task.](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) Which will also download the latest release of source code and latest port file. 
 ```json
@@ -45,7 +46,8 @@ port_checksum and port_version will be created by [this task.](https://github.co
   }
 }
 ```
-and create the following build file.
+## Buid File Creation
+and create the following build file. AS this is a simple build. The port_build make command is all that is needed to build the port.
 ```bash
 #!/bin/bash
 
@@ -68,3 +70,21 @@ tar -czf "/workspace/${PORT_FOLDER}-linux-${ARCH}.tar.gz" -C dist .
 
 Once the [Check Recipe Update](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) has run as this was anew recipe it will have download the source and port file to new_ports/manicminer
 
+## Build the port
+
+[Portmaster - Build Recipe v01](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/build_recipe.yml)
+
+![Run Action](images/run_action.png)
+
+point to the recipe file created above `recipes/ports/manicminer/recipe.json`
+
+Run workflow
+
+![Workflow](images/worflow.png)
+
+
+Creates x86_64 and aarch64 binaries and 
+
+![Workflow Result](images/workflow_result.png)
+
+Download the PortMaster artifact for testing :)
