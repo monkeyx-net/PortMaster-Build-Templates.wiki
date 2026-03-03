@@ -16,7 +16,7 @@ cd recipes
 This script should be run from the recipes folder to ensure correct paths are used. 
 
 
-Enter port name or part name: Manic
+Enter port name or part port name: Manic
 Available ports with Manic in the title:
 1 Manic Miner
 2 Multi Player Manic Miner
