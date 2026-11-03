@@ -1,112 +1,41 @@
-Welcome to the PortMaster-Build-Templates wiki!
+# PortMaster-Build-Templates
 
-# Intro
+This repo builds [PortMaster](https://portmaster.games/) ports for **aarch64** and **x86_64** with GitHub Actions, and keeps the metadata and assets for each port. Finished ports are submitted to [PortMaster-New](https://github.com/PortsMaster/PortMaster-New).
 
-This wiki is dedicated to explain how to build x86_64 and aarch64 games/ports for [PortMaster](https://portmaster.games/) using GitHub Actions.
+## Why build with GitHub Actions
 
-## Why
+* Any PC with git and a browser will do. You don't need a VM, cross-compiler or local Docker.
+* aarch64 and x86_64 build in parallel on native GitHub runners, using the same `build.sh` for both.
+* The aarch64 builder is Ubuntu 20.04 (glibc 2.31), so binaries run on older CFWs.
+* Every build is logged, checked (`check_port.sh`), zipped and published as a GitHub release.
+* A daily job watches upstream repos and updates the recipes when a new release or commit appears.
 
-Ports are built using Github Actions to produce binaries for aarch64/arm64 and x86_64.Using Github actions allows leveraging Github runners to compile and produce the ports on both architectures and builds them in parallel. 
+## Pages
 
-   * Use almost any PC/device with git/browser installed for doing ports
-   * No need for a VM. 
-   * All operating system and library files etc are pulled via GitHub Actions
-   * Does not clutter up your system with build files, libraries etc
-   * Building aarch64 and x86_64 binaries in parallel 
-   * Unified build script for x86_64 and aarch64
-   * Build fully logged and documented
-   * Access to port json
-   * Automates parts of the PortMaster build by referencing the port.json file.
+| Page | What it covers |
+|---|---|
+| [Quick Start](Quick-Start) | Adding a port from start to finish |
+| [Repo Layout](Repo-Layout) | Where the files live and how the names fit together |
+| [Recipe Format](Recipe-Format) | Every field in `recipe.json` |
+| [Build Script](Build-Script) | Writing `recipes/ports/<port>/build.sh` |
+| [Workflows](Workflows) | Build Recipe, Check Recipe Updates, Sync Recipe List |
+| [Scripts Reference](Scripts-Reference) | Usage, inputs and outputs of every script in `recipes/templates/scripts/` |
+| [Launcher Scripts](Launcher-Scripts) | The `.sh` launcher, the PortMaster rules, and the shared includes (`swap.txt`, the Love2D settings launcher) |
+| [Controls Images](Controls-Images) | Generating a controls image from the README and `.gptk` |
+| [Screenshots and Covers](Screenshots-and-Covers) | Xvfb capture, placeholders, device screenshots |
+| [Testing](Testing) | `check_port.sh`, `test_port.sh` on real devices, the PR report |
+| [Example Port](ExamplePort) | Worked example: Manic Miner |
+| [Build Flow](PortMaster-Automated-Build-System) | Flowchart of the whole process |
 
-# How does it work
-   
-## Recipe File
-   
-  * Create a recipe file by running recipes/new_recipe.sh from the recipes folder. This will find an existing port or create a new template. 
-  * Example json recipe shown below:-
+## The short version
 
-```json
-        {
-        "recipe_version": 1,
-        "name": "folder.zip",
-        "port_json": "new_ports/port/port/port/port.json",
-        "source": {
-          "date_updated": "",
-          "port_exe": "port",
-          "port_build": "make",
-          "port_checksum": "",
-          "port_url": "monkeyx-net/space_invaders_part_ii",
-          "port_version": ""
-        }
-      }
-```
-      - port_url is the path to repo.
-      - port.exe name of compiled binary to run
-      - port_build command to make can be used with && ie confifure && make
-        - port_build is used by the build.sh file
-        
-  * The recipes are checked daily and downloaded to the github repo. See [this action.](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml)
-      - This job check released version of commits and downloads latest source and PortMaster files if there is a newer version of source code. 
-        
-## Build File
- 
- * The example below shows a basic build that also copies lib files and assets
-  
-```bash
-#!/bin/bash
-
-set -e
-
-PORT_FOLDER="$1"
-PORT_BUILD="$2"
-PORT_EXE="$3"
-ARCH="$4"
-DEST_DIR="dist/libs.${ARCH}"
-FILES=(
-"libfluidsynth.so.2"
-"libinstpatch-1.0.so.2"
-"libjack.so.0"
-"libmad.so.0"
-"libmikmod.so.3"
-"libreadline.so.8"
-"libSDL_mixer-1.2.so.0"
-"libSDL-1.2.so.0"
-"libtinfo.so.6"
-"libFLAC.so.8"
-)
-
-
-if [[ ${ARCH} == "aarch64" ]]; then
-    SOURCE_DIR="/usr/lib/aarch64-linux-gnu/"
-elif [[ ${ARCH} == "x86_64" ]]; then
-    SOURCE_DIR="/usr/lib/x86_64-linux-gnu/"
-fi
-
-cd "new_ports/${PORT_FOLDER}/source"
-${PORT_BUILD}
-mkdir -p dist/libs.${ARCH}
-cp "${PORT_EXE}" "dist/${PORT_EXE}.${ARCH}"
-strip "dist/${PORT_EXE}.${ARCH}" || true
-
-# copy assets folder
-cp -r data/ dist/
-
-for file in "${FILES[@]}"; do
-    cp "${SOURCE_DIR}/${file}" "${DEST_DIR}/" 2>/dev/null || echo "Warning: ${file} not
-found"
-done
-tar -czf "/workspace/${PORT_FOLDER}-linux-${ARCH}.tar.gz" -C dist .
-pwd
-ls -lha
+```text
+recipes/new_recipe.sh                       scaffold recipe + port folder
+  -> commit + push                          Sync Recipe List adds it to the build dropdown
+  -> Check Recipe Updates (Actions)         fills port_version / port_checksum / port_download
+  -> Build Recipe (Actions, pick the port)  builds both arches, checks, zips, releases
+  -> test_port.sh <port>                    run it on real devices, get report.md
+  -> PR to PortMaster-New                   paste report.md
 ```
 
-## Build Process
-  
-  
-  * To build a port run the following Acttion [https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/build_recipe.yml](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/build_recipe.yml)
-  
-  * Run the workflow and then set a path the recipe file
-  `recipes/ports/shamogu/recipe.json`
-  * It will then build the latest version of the port and create a PM artifact zip file for testing. 
-  * Any errors can be viewed via the action.
-
+> PortMaster-New reviewers reject verbose, badly built AI-generated ports without discussion. Read their [AGENTS.md](https://github.com/PortsMaster/PortMaster-New/blob/main/AGENTS.md) and the repo's `CLAUDE.md` before submitting.

@@ -30,7 +30,7 @@ Now processing: Manic Miner
 
 ## Recipe File
 This creates recipes/ports/manicminer/recipe.json
-port_checksum and port_version will be created by [this task.](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) Which will also download the latest release of source code and latest port file. 
+port_checksum, port_download and port_version will be filled in by [this task.](https://github.com/monkeyx-net/PortMaster-Build-Templates/actions/workflows/check_recipe_updates.yml) Which will also download the latest release of source code and latest port file. 
 ```json
 {
   "recipe_version": 1,
@@ -42,6 +42,7 @@ port_checksum and port_version will be created by [this task.](https://github.co
     "port_build": "make",
     "port_checksum": "",
     "port_url": "fawtytoo/ManicMiner",
+    "port_download": "",
     "port_version": ""
   }
 }
@@ -50,8 +51,6 @@ port_checksum and port_version will be created by [this task.](https://github.co
 and creates the following build file. As this is a simple build. The port_build make command is all that is needed to build the port.
 ```bash
 #!/bin/bash
-
-set -e
 
 PORT_FOLDER="$1"
 PORT_BUILD="$2"
@@ -76,7 +75,7 @@ Once the [Check Recipe Update](https://github.com/monkeyx-net/PortMaster-Build-T
 
 ![Run Action](images/run_action.png)
 
-point to the recipe file created above `recipes/ports/manicminer/recipe.json`
+Pick `manicminer` in the **Select port** dropdown. The port appears there after the recipe is pushed to `main` (the Sync Recipe List workflow adds it), and the screenshots below show an older version of the form.
 
 Run workflow
 
@@ -87,4 +86,4 @@ Creates x86_64 and aarch64 binaries and
 
 ![Workflow Result](images/workflow_result.png)
 
-Download the PortMaster artifact for testing :)
+The build commits the binaries and `version.json` back to `new_ports/manicminer/`, publishes `manicminer.zip` as release `manicminer-<version>`, and attaches it to the run as the `manicminer-portmaster` artifact. Test it on devices with `recipes/templates/scripts/test_port.sh manicminer` (see [Testing](Testing)).
